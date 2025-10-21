@@ -1,0 +1,17 @@
+{
+    'name' : 'App One',
+    'version' : '1.0',
+    'summary': 'A custom Odoo module named App One',
+    'description': 'This is a custom module for Odoo named App One.',
+    'author': 'Banna',
+    'depends' : ['base','account','sale','mail'],
+    'data': ['security/ir.model.access.csv',
+             'data/property_sequence.xml',
+             'views/base_root.xml',
+             'views/property_view.xml',
+             'views/owner_view.xml',
+             'views/account_move_view.xml',
+             'views/practice_view.xml',
+             'reports/property_report_template.xml'],
+    'application': True,
+}

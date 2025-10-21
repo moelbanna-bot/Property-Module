@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="practice_view_action" model="ir.actions.act_window">
+        <field name="name">Practice</field>
+        <field name="res_model">practice</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

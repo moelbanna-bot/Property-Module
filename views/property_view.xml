@@ -1,0 +1,80 @@
+<odoo>
+    <record id="property_view_action" model="ir.actions.act_window">
+        <field name="name">Properties</field>
+        <field name="res_model">property</field>
+    </record>
+    <menuitem
+            id="properties_option"
+            name="Properties"
+            parent="properties_menu"
+            action="property_view_action"
+    />
+    <record id="property_tree_view" model="ir.ui.view">
+        <field name="name">property.tree</field>
+        <field name="model">property</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="address"/>
+                <field name="owner_id"/>
+            </tree>
+        </field>
+    </record>
+    <record id="property_form_view" model="ir.ui.view">
+        <field name="name">property.form</field>
+        <field name="model">property</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                <header>
+                    <button name="draft_action" class="btn-primary" type="object" string="Mark as Draft" invisible = "state == 'draft'"/>
+                    <button name = "pending_action" type="object" string="Mark as Pending" invisible="state != 'draft'"/>
+                    <button name="sold_action" type="object" string="Mark as Sold" invisible="state != 'pending'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                    <group>
+                        <group>
+                            <field name="ref" readonly="1"/>
+                            <field name="name"/>
+                            <field name="address"/>
+                            <field name="price"/>
+                            <field name="owner_id"/>
+                        </group>
+                        <group>
+                            <field name="description"/>
+                            <field name="bedrooms"/>
+                            <field name="bathrooms"/>
+                            <field name="area"/>
+                            <field name="garden"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+
+    </record>
+    <record id="property_search_view" model="ir.ui.view">
+        <field name="name">property.search</field>
+        <field name="model">property</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="address"/>
+                <field name="owner_id"/>
+                <filter string="Has Garden" name="has_garden" domain="[('garden', '=', True)]"/>
+                <filter string="No Garden" name="no_garden" domain="[('garden', '=', False)]"/>
+                <filter string="group by Owner" name="group_by_owner" context="{'group_by':'owner_id'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="property_server_action" model="ir.actions.server">
+        <field name="name">Closed</field>
+        <field name="model_id" ref="model_property"/>
+        <field name="binding_model_id" ref="model_property"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.closed_action()
+        </field>
+
+    </record>
+</odoo>

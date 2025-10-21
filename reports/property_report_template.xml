@@ -1,0 +1,46 @@
+<odoo>
+    <record id="action_property_report" model="ir.actions.report">
+        <field name="name">Property Report</field>
+        <field name="model">property</field>
+        <field name="binding_model_id" ref="model_property"/>
+        <field name="binding_type">report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">app_one.property_report_template</field>
+    </record>
+    <template id="property_report_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page">
+                        <h2>Property Report:
+                            <t t-esc="o.name"/>
+                        </h2>
+                        <p>
+                            <strong>Address:</strong>
+                            <t t-esc="o.address"/>
+                        </p>
+                        <p>
+                            <strong>Price:</strong>
+                            $
+                            <t t-esc="o.price"/>
+                        </p>
+                        <p>
+                            <strong>Description:</strong>
+                            <t t-esc="o.description"/>
+                        </p>
+                        <p>
+                            <strong>Owner:</strong>
+                            <t t-esc="o.owner_id.name"/>
+                        </p>
+                        <p>
+                            <strong>State:</strong>
+                            <t t-esc="o.state"/>
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+
+    </template>
+
+</odoo>
